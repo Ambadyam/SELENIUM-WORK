@@ -4,13 +4,11 @@ import java.io.File;
 import java.io.IOException;
 
 import org.apache.commons.io.FileUtils;
-import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.io.FileHandler;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.testng.Assert;
@@ -73,7 +71,7 @@ public class Houseof {
 		    Assert.assertEquals(actualTitle, expectedTitle);
 		}
 		
-	
+	//click the login-------------------------------------------------
 	public void logclick() {
 		login.click();
 		driver.navigate().back();
@@ -92,7 +90,7 @@ public class Houseof {
 
 		    Assert.assertTrue(actualUrl.contains("/account"), "Login not successful");
 		}
-	    
+	  //form submission  
 	public void formsub() {
 		login.click();
 		email.sendKeys("Demouserbot07@gmail.com");
@@ -103,6 +101,7 @@ public class Houseof {
 		
 		
 	}
+	//hover over the item
 	public void hoverover() {
 		Actions act=new Actions(driver);
 		act.moveToElement(collections).perform();
@@ -129,6 +128,7 @@ public class Houseof {
 		
 		
 	}
+	//add product to cart and take screenshot
 	public void producttocart() throws IOException {
 		shopeall.click();
 		Actions act=new Actions(driver);
@@ -142,11 +142,6 @@ public class Houseof {
 	        File dest = new File("./screenshots/cart.png");
 	        FileUtils.copyFile(src, dest);
 	        
-	        
-
-		    
-		
-		
 		
 		
 		
